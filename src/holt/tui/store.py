@@ -105,17 +105,14 @@ def describe_age(seconds: float) -> str:
     seconds = max(0.0, seconds)
     if seconds < 45:
         return "just now"
-    minutes = seconds / 60
+    minutes = round(seconds / 60)
     if minutes < 60:
-        n = round(minutes)
-        return f"{n} min ago" if n != 1 else "1 min ago"
-    hours = minutes / 60
+        return f"{minutes} min ago" if minutes != 1 else "1 min ago"
+    hours = round(seconds / 3600)
     if hours < 24:
-        n = round(hours)
-        return f"{n} hours ago" if n != 1 else "1 hour ago"
-    days = hours / 24
-    n = round(days)
-    return f"{n} days ago" if n != 1 else "1 day ago"
+        return f"{hours} hours ago" if hours != 1 else "1 hour ago"
+    days = round(seconds / 86400)
+    return f"{days} days ago" if days != 1 else "1 day ago"
 
 
 # ─── the run's trace ────────────────────────────────────────────────────────
