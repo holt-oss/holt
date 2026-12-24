@@ -92,7 +92,7 @@ class ProfileScreen(Screen):
         }
 
         days_text = values["days"]
-        if days_text and not days_text.isdigit():
+        if days_text and not (days_text.isascii() and days_text.isdigit()):
             self._notice(f"“{days_text}” is not a number of days.", theme.DROP)
             return
 

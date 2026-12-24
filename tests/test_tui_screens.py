@@ -1046,6 +1046,26 @@ def test_profile_refuses_a_day_budget_that_is_not_a_number(tmp_path, monkeypatch
     drive(body, tmp_path)
 
 
+def test_profile_refuses_a_unicode_digit_day_budget(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+
+    async def body(app, pilot):
+        await pilot.press("ctrl+o")
+        await settle(pilot, lambda: app.screen.__class__.__name__ == "ProfileScreen")
+        from textual.widgets import Input
+
+        app.screen.query_one("#profile-days", Input).value = "²"
+        app.screen.action_save()
+        await settle(pilot, lambda: "is not a number of days" in screen_text(app))
+        assert "is not a number of days" in screen_text(app)
+
+        from holt import profile as profile_mod
+
+        assert profile_mod.load() is None, "nothing should have been written"
+
+    drive(body, tmp_path)
+
+
 def test_what_next_never_shows_an_order_without_its_measurement(tmp_path):
     """`holt next` has always printed the number that says how well the ranking
     works. This screen is the second path that shows an order and it was
