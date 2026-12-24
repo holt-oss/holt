@@ -28,7 +28,7 @@ def _version() -> str:
     try:
         from importlib.metadata import version
 
-        return version("holt")
+        return version("holt-cli")
     except Exception:  # noqa: BLE001 - a masthead is not worth an exception
         return ""
 

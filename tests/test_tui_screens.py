@@ -1383,12 +1383,15 @@ def test_what_next_says_plainly_when_the_login_has_landed_nothing(tmp_path):
 
 def test_home_leads_with_the_masthead(tmp_path):
     """An empty screen that says nothing is what this replaces."""
+    from importlib.metadata import version
+
     from holt.tui import mascot
 
     async def body(app, pilot):
         text = screen_text(app)
         assert mascot.TAGLINE in text
         assert mascot.still("idle") in text
+        assert f"holt  {version('holt-cli')}" in text
         # And the facts that make the space worth taking.
         assert "read-only" in text
         assert "dropped, not softened" in text
