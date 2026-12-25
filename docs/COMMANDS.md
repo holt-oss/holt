@@ -26,6 +26,10 @@ outside a clone of Holt), `--as-of YYYY-MM-DD`, `--entry-points` (an
 experimental issue ranking, off by default because it does not beat GitHub's
 `good first issue` label).
 
+For `analyze`, `compare` and `next`, give `--as-of` a calendar date such as
+`2026-06-01`. If Holt cannot parse the date, it prints the value and the
+expected format and exits with code 2.
+
 Where Holt keeps things: config (model choice, profile, saved token) in
 `~/.config/holt` (`%APPDATA%\holt` on Windows); past assessments and any model
 recordings in `~/.local/share/holt` (`~/Library/Application Support/holt` on

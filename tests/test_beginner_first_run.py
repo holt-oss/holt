@@ -155,6 +155,13 @@ def test_a_local_model_needs_no_key(monkeypatch):
 # ─── errors never reach the reader as tracebacks ───────────────────────────
 
 
+@pytest.mark.parametrize("value", ["yesterday", "2026-02-30", ""])
+def test_bad_as_of_date_explains_the_format(home, capsys, value):
+    code = cli.main(["analyze", "NixOS/nixpkgs", "--replay", "--no-model", "--as-of", value])
+    assert code == 2
+    assert capsys.readouterr().err.strip() == f"Invalid --as-of date {value!r}, use YYYY-MM-DD."
+
+
 def _status(code: int) -> httpx.HTTPStatusError:
     request = httpx.Request("POST", "https://api.github.com/graphql")
     return httpx.HTTPStatusError("x", request=request, response=httpx.Response(code, request=request))
