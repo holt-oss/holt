@@ -57,8 +57,11 @@ def as_of_from(args: argparse.Namespace) -> datetime:
     answer as of now, unless `--as-of` says otherwise. `--as-of 2026-06-01` on a
     live run reproduces the benchmark's view.
     """
-    if getattr(args, "as_of", None):
-        return datetime.fromisoformat(args.as_of).replace(tzinfo=UTC)
+    if getattr(args, "as_of", None) is not None:
+        try:
+            return datetime.fromisoformat(args.as_of).replace(tzinfo=UTC)
+        except ValueError as exc:
+            raise UserError(f"Invalid --as-of date {args.as_of!r}, use YYYY-MM-DD.") from exc
     return datetime.now(UTC) if args.live else T_CUTOFF
 
 
