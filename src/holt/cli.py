@@ -719,6 +719,16 @@ def _installed_version() -> str:
         return "dev"
 
 
+def _positive_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a positive integer") from None
+    if number <= 0:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return number
+
+
 def main(argv: list[str] | None = None) -> int:
     # The one place the user's model configuration takes effect. Library and
     # eval code resolve against the pinned defaults, always.
@@ -753,7 +763,7 @@ def main(argv: list[str] | None = None) -> int:
     analyze.add_argument("--replay", action="store_true", help=argparse.SUPPRESS)
     analyze.add_argument(
         "--days",
-        type=int,
+        type=_positive_int,
         default=7,
         help="how many days you actually have; everything time-shaped scales from it",
     )
@@ -788,7 +798,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     compare.add_argument("repos", nargs="+", help="owner/name or github.com URLs")
     compare.add_argument("--replay", action="store_true", help=argparse.SUPPRESS)
-    compare.add_argument("--days", type=int, default=7,
+    compare.add_argument("--days", type=_positive_int, default=7,
                          help="how many days you actually have")
     compare.add_argument("--live", action="store_true",
                          help="read GitHub now (the default outside a clone of Holt)")
@@ -810,7 +820,7 @@ def main(argv: list[str] | None = None) -> int:
     next_p.add_argument("repo", help="owner/name or a github.com URL")
     next_p.add_argument("--as", dest="as_login", required=True,
                         help="the contributor's GitHub login")
-    next_p.add_argument("--top", type=int, default=10,
+    next_p.add_argument("--top", type=_positive_int, default=10,
                         help="how many issues to show")
     next_p.add_argument("--live", action="store_true",
                         help="read GitHub now (the default outside a clone of Holt)")
@@ -828,7 +838,7 @@ def main(argv: list[str] | None = None) -> int:
     profile_p.add_argument("--topic", help="comma-separated GitHub topics")
     profile_p.add_argument("--contribution",
                            help="comma-separated: docs, tests, ci, code")
-    profile_p.add_argument("--days", dest="days_flag", type=int,
+    profile_p.add_argument("--days", dest="days_flag", type=_positive_int,
                            help="how many days you actually have")
     profile_p.set_defaults(func=cmd_profile)
 
@@ -841,11 +851,11 @@ def main(argv: list[str] | None = None) -> int:
     discover_p.add_argument("--topic", help="comma-separated GitHub topics")
     discover_p.add_argument("--contribution",
                             help="comma-separated: docs, tests, ci, code")
-    discover_p.add_argument("--days", dest="days_flag", type=int,
+    discover_p.add_argument("--days", dest="days_flag", type=_positive_int,
                             help="how many days you actually have")
-    discover_p.add_argument("--limit", type=int, default=25,
+    discover_p.add_argument("--limit", type=_positive_int, default=25,
                             help="how many candidates to source")
-    discover_p.add_argument("--max-analyze", type=int, default=8,
+    discover_p.add_argument("--max-analyze", type=_positive_int, default=8,
                             help="full analyses to run at most; survivors past "
                                  "the cap are listed, not silently dropped")
     discover_p.add_argument("--live", action="store_true",
@@ -872,9 +882,9 @@ def main(argv: list[str] | None = None) -> int:
     start_p.add_argument("--topic", help="comma-separated GitHub topics (any of them)")
     start_p.add_argument("--hacktoberfest", action="store_true",
                          help="only issues and repositories taking part in Hacktoberfest")
-    start_p.add_argument("--limit", type=int, default=10,
+    start_p.add_argument("--limit", type=_positive_int, default=10,
                          help="how many repositories (or issues, for one repository)")
-    start_p.add_argument("--days", type=int, default=7,
+    start_p.add_argument("--days", type=_positive_int, default=7,
                          help="how many days you actually have")
     start_p.add_argument("--json", action="store_true",
                          help="print the API's JSON shape instead of text")
@@ -931,7 +941,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     tui.add_argument(
         "--days",
-        type=int,
+        type=_positive_int,
         default=7,
         help="how many days you actually have; everything time-shaped scales from it",
     )
