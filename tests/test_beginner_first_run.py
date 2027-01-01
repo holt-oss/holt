@@ -317,3 +317,26 @@ def test_evidence_in_the_report_is_clickable():
         claims=[Claim("merged", "pr:a/b#9:opened")],
     ).render()
     assert "https://github.com/a/b/pull/9" in out
+
+
+@pytest.mark.parametrize("value", ["0", "-3"])
+@pytest.mark.parametrize(
+    ("command", "flag"),
+    [
+        ("analyze pallets/flask", "--days"),
+        ("compare pallets/flask django/django", "--days"),
+        ("next pallets/flask --as octocat", "--top"),
+        ("profile", "--days"),
+        ("discover", "--days"),
+        ("discover", "--limit"),
+        ("discover", "--max-analyze"),
+        ("start", "--limit"),
+        ("start", "--days"),
+        ("tui", "--days"),
+    ],
+)
+def test_nonpositive_counts_are_usage_errors(home, capsys, command, flag, value):
+    with pytest.raises(SystemExit) as exc:
+        cli.main([*command.split(), flag, value])
+    assert exc.value.code == 2
+    assert f"argument {flag}: expected a positive integer" in capsys.readouterr().err
